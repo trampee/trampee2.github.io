@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trampee - Tạo Link Shopee</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f4b39c;
+}
+
+.header {
+  text-align: center;
+  padding: 30px 10px;
+  color: #ff4d2d;
+}
+
+.container {
+  background: white;
+  margin: 0 15px;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  background: #ff5722;
+  color: white;
+  border-radius: 10px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.copy-btn {
+  background: green;
+  margin-top: 10px;
+}
+
+.guide {
+  background: #eee;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>🔗 Tạo Link Shopee</h2>
+  <p>trampee</p>
+</div>
+
+<div class="container">
+  <p><b>🔒 Link sản phẩm Shopee</b></p>
+
+  <input id="link" placeholder="Dán link Shopee vào đây..." />
+
+  <button onclick="createLink()">Tạo Link</button>
+
+  <div id="result"></div>
+</div>
+
+<div class="guide">
+  <b>ℹ️ Hướng dẫn</b>
+  <p>1. Sau khi tạo link, nhấn <b>Copy Link</b>.</p>
+  <p>2. Dán link dưới bình luận bài đăng này.</p>
+  <p>3. Click vào link để mở Shopee sẽ nhận được mã.</p>
+</div>
+
+<script>
+async function createLink() {
+  let url = document.getElementById("link").value.trim();
+
+  if (url === "") {
+    alert("Bạn chưa nhập link!");
+    return;
+  }
+
+  try {
+    let finalUrl = url;
+
+    // 🔥 xử lý link rút gọn
+    if (url.includes("shp.ee") || url.includes("s.shopee.vn")) {
+      let res = await fetch(url, { method: "HEAD", redirect: "follow" });
+      finalUrl = res.url;
+    }
+
+    let aff_id = "17389530192";
+
+    let newLink =
+      "https://shopee.vn/universal-link?af_siteid=" +
+      aff_id +
+      "&deep_link=" +
+      encodeURIComponent(finalUrl);
+
+    document.getElementById("result").innerHTML =
+      "<p><b>Link của bạn:</b></p>" +
+      "<input id='newLink' value='" + newLink + "' readonly style='width:100%;padding:10px'>" +
+      "<button class='copy-btn' onclick='copyLink()'>📋 Copy Link</button>";
+
+  } catch (e) {
+    alert("Không xử lý được link!");
+  }
+}
+
+function copyLink() {
+  let copyText = document.getElementById("newLink");
+  copyText.select();
+  document.execCommand("copy");
+  alert("Đã copy link!");
+}
+</script>
+
+</body>
+</html>
